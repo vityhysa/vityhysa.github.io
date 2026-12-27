@@ -25,12 +25,35 @@ html{scrollbar-color: red black}
 img {
   pointer-events: none;
 }
+#Talk {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  z-index: 60;
+}
+.tooltip {
+}
+.Talktip {
+  visibility: hidden;
+  background-image:url('media/bginvert.webp');
+  color: black;
+  text-align: center;
+  position: fixed;
+  bottom: 46;
+  left: 70;
+  z-index: 100;
+  font-size:20px;
+}
+.tooltip:hover .Talktip {
+  visibility: visible;
+}
 </style>
 
 <head>
 <title>Talk to Me &lt;3</title>
 <link rel="icon" type="image/x-icon" href="favicon.ico">
 </head>
+<div class="tooltip"><a id="Talk"; href="index.html" style="filter: none;"><img src="media/hahalol.png" style=";width:70px;height:70px;"></a><span class="Talktip">To Hub</span></div>
 <body style="background-image:url('media/handa.webp');background-color:black;">
 <body>
 <img src="media/scible.webp" style="width:100%;height:100%;position: fixed; z-index: 20;">
