@@ -1,0 +1,110 @@
+<style>
+html{scrollbar-color: red black}
+::-webkit-scrollbar {
+  width: 20px;
+    background-image:url('media/bg.webp');
+}
+::-webkit-scrollbar-track {
+  background-image:url('media/bg.webp');
+}
+
+::-webkit-scrollbar-thumb {
+  background-image:url('media/bg.webp'); border: solid 1px red;
+}
+::-webkit-scrollbar-thumb:hover {
+  border: solid 1px cyan;
+}
+* {
+    cursor: url('media/pointer.webp'), auto;
+	image-rendering: pixelated;
+	font-family:mingliu;
+	-webkit-font-smoothing: none;
+	-moz-osx-font-smoothing: unset;
+	text-rendering: optimizeSpeed;
+}
+img {
+  pointer-events: none;
+}
+canvas {
+  display: absolute;
+  width: 100%;
+  height: 100%;
+}
+#aaasasasd {
+  position: absolute;
+  width: 150px;
+  height: 150px;
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+}
+</style>
+<head>
+<title>f;lk;'g;lgkhjkgh;'ljk;ghj'l;gh</title>
+<link rel="icon" type="image/x-icon" href="favicon.ico">
+</head>
+<body style="background-color:black;">
+<body>
+<h1 style="font-size: 20px; color: red; position: absolute; left: 50%; transform: translateX(-50%); text-align: center;">
+  ARROWKEWYSt
+</h1>
+<pre style="color: red; position: absolute;">
+............/¯/)..................(\\¯\
+.........../...//...................\\...\
+........../...//......................\\...\
+...../´¯/..../´¯\\................/¯ \\....\\¯`\
+.././.../..../..../.|_......._|.\\....\\....\\...\\.\
+(.(....(....(..../..)..)…....(..(.\\....)....)....).)
+.\\................\\/.../......\\...\\/................/
+..\\.................. /.........\\................../
+</pre>
+<canvas id="theeererqer"></canvas>
+<img id="aaasasasd" src="media/flag.jpg">
+<script>
+document.body.style.overflow = 'hidden';
+const canvas = document.getElementById('theeererqer');
+const ctx = canvas.getContext('2d');
+const sprite = document.getElementById('aaasasasd');
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+ctx.strokeStyle = 'red';
+ctx.lineWidth = 2;
+ctx.lineCap = 'round';
+ctx.lineJoin = 'round';
+let x = canvas.width / 2;
+let y = canvas.height / 2;
+const speed = 5;
+sprite.style.left = x + 'px';
+sprite.style.top = y + 'px';
+const keys = {};
+window.addEventListener('keydown', (e) => {
+  if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(e.key)) {
+  e.preventDefault();
+  keys[e.key] = true;
+  }
+});
+window.addEventListener('keyup', (e) => {
+  keys[e.key] = false;
+});
+function update() {
+let moved = false;
+const prevX = x;
+const prevY = y;
+if (keys['ArrowUp'])    { y -= speed; moved = true; }
+if (keys['ArrowDown'])  { y += speed; moved = true; }
+if (keys['ArrowLeft'])  { x -= speed; moved = true; }
+if (keys['ArrowRight']) { x += speed; moved = true; }
+x = Math.max(0, Math.min(canvas.width, x));
+y = Math.max(0, Math.min(canvas.height, y));
+   if (moved) {
+    ctx.beginPath();
+    ctx.moveTo(prevX, prevY);
+    ctx.lineTo(x, y);
+    ctx.stroke();
+    sprite.style.left = x + 'px';
+    sprite.style.top = y + 'px';
+   }
+requestAnimationFrame(update);
+}
+update();
+</script>
+</body>
